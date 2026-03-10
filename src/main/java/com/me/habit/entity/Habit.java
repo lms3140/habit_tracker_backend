@@ -32,7 +32,7 @@ public class Habit {
     @Column(nullable = false, length = 20)
     private HabitStatus status = HabitStatus.ACTIVE;
 
-    @Column(name = "created_at", nullable = false, updatable = false,insertable = false)
+    @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
     @Column(name = "deleted_at")
@@ -56,6 +56,11 @@ public class Habit {
     public void delete(){
         this.status = HabitStatus.DELETED;
         this.deletedAt = LocalDateTime.now();
+    }
+
+    @PrePersist
+    public void onCreate() {
+        this.createdAt = LocalDateTime.now();
     }
 
 
