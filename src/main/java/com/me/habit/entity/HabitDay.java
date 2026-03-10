@@ -41,13 +41,13 @@ public class HabitDay {
     @Column(name = "habit_condition", nullable = false, length = 20)
     private String habitCondition;
 
-    @Column(name = "created_at", nullable = false, updatable = false,insertable = false)
+    @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
-    @Column(name = "updated_at", insertable = false)
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    @Column(name = "deleted_at", insertable = false)
+    @Column(name = "deleted_at")
     private LocalDateTime deletedAt;
 
 
@@ -92,6 +92,18 @@ public class HabitDay {
         this.place = require(place, "place");
         this.difficulty = require(difficulty, "difficulty");
         this.habitCondition = require(habitCondition, "habitCondition");
+    }
+
+    @PrePersist
+    public void onCreate() {
+        LocalDateTime now = LocalDateTime.now();
+        this.createdAt = now;
+        this.updatedAt = now;
+    }
+
+    @PreUpdate
+    public void onUpdate() {
+        this.updatedAt = LocalDateTime.now();
     }
 
     public void delete() {
