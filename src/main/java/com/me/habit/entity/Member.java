@@ -45,6 +45,12 @@ public class Member {
     @Column(name = "password_changed_at")
     private LocalDateTime passwordChangedAt;
 
+    @Column(name = "refresh_token_hash", length = 255)
+    private String refreshTokenHash;
+
+    @Column(name = "refresh_token_expires_at")
+    private LocalDateTime refreshTokenExpiresAt;
+
     /* ---------- 생성자 ---------- */
     @Builder
     public Member(String userId, String password, String nickname) {
@@ -71,5 +77,21 @@ public class Member {
 
     public void updatePasswordChangedAt() {
         this.passwordChangedAt = LocalDateTime.now();
+    }
+
+    
+    // 토큰관련 메서드
+    public void updateRefreshToken(String refreshTokenHash, LocalDateTime refreshTokenExpiresAt) {
+        this.refreshTokenHash = refreshTokenHash;
+        this.refreshTokenExpiresAt = refreshTokenExpiresAt;
+    }
+
+    public void clearRefreshToken() {
+        this.refreshTokenHash = null;
+        this.refreshTokenExpiresAt = null;
+    }
+
+    public boolean isRefreshTokenExpired() {
+        return this.refreshTokenExpiresAt == null || this.refreshTokenExpiresAt.isBefore(LocalDateTime.now());
     }
 }

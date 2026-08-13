@@ -5,11 +5,10 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
@@ -30,19 +29,15 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOrigins(List.of(
-                "http://localhost:5173" // 프론트 주소
-                // 필요하면 배포 주소 추가
+                "https://habit-tracker-seven-hazel.vercel.app",
+                "http://localhost:5173"
         ));
 
         config.setAllowedMethods(List.of(
-                "GET", "POST"
+                "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"
         ));
 
-        config.setAllowedHeaders(List.of(
-                "Authorization",
-                "Content-Type"
-        ));
-
+        config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
@@ -57,15 +52,13 @@ public class SecurityConfig {
             throws Exception {
 
         http
-                .cors(cors->{})
-                // JWT 서버 기본 설정
+                .cors(cors -> {})
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
-
-                // 인증/인가
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(
                                 "/user/sign-up",
                                 "/health",
@@ -73,20 +66,12 @@ public class SecurityConfig {
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
-
-
-
-                // 기본 로그인 전부 비활성화
                 .formLogin(form -> form.disable())
                 .httpBasic(basic -> basic.disable())
-
-                // JWT 필터 연결 (Bean 주입)
                 .addFilterBefore(
                         jwtAuthenticationFilter,
                         UsernamePasswordAuthenticationFilter.class
                 )
-
-                // 예외 처리
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint(
                                 (req, res, e) ->
@@ -101,4 +86,3 @@ public class SecurityConfig {
         return http.build();
     }
 }
-
