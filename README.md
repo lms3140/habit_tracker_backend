@@ -4,7 +4,7 @@
 
 사용자가 습관을 만들고 습관별 수행 내용과 상태를 기록할 수 있도록 REST API를 제공하는 Habit Tracker 백엔드 서버입니다. Spring Boot와 Spring Data JPA로 회원·습관·수행 기록을 계층화하고, JWT 인증 정보와 리소스 소유권 검증을 결합해 사용자별 데이터를 분리합니다.
 
-- Frontend Repository: [링크 추가 예정]
+- Frontend Repository: https://github.com/lms3140/habit_tracker
 - Backend Repository: 현재 저장소
 
 ## 주요 기능
@@ -20,16 +20,16 @@
 
 ## 기술 스택
 
-| 기술 | 프로젝트 내 역할 |
-| --- | --- |
-| Java 21 | Gradle Toolchain 기반 애플리케이션 실행 환경 |
-| Spring Boot 4.0.1 / Spring MVC | REST Controller 구성과 요청·응답 처리 |
-| Spring Security | 공개/보호 API 분리, stateless 보안 필터 체인 구성 |
-| Spring Data JPA / Hibernate | 엔티티 영속화, 파생 쿼리와 JPQL 집계 쿼리 실행 |
-| JJWT 0.11.5 | HS256 JWT 발급, 서명·만료 검증, 인증 객체 생성 |
-| SQLite | 개발 및 배포 프로필의 관계형 데이터 저장소 |
-| Lombok | 생성자, getter, DTO 보일러플레이트 축소 |
-| Gradle | 의존성·빌드 관리 |
+| 기술                           | 프로젝트 내 역할                                  |
+| ------------------------------ | ------------------------------------------------- |
+| Java 21                        | Gradle Toolchain 기반 애플리케이션 실행 환경      |
+| Spring Boot 4.0.1 / Spring MVC | REST Controller 구성과 요청·응답 처리             |
+| Spring Security                | 공개/보호 API 분리, stateless 보안 필터 체인 구성 |
+| Spring Data JPA / Hibernate    | 엔티티 영속화, 파생 쿼리와 JPQL 집계 쿼리 실행    |
+| JJWT 0.11.5                    | HS256 JWT 발급, 서명·만료 검증, 인증 객체 생성    |
+| SQLite                         | 개발 및 배포 프로필의 관계형 데이터 저장소        |
+| Lombok                         | 생성자, getter, DTO 보일러플레이트 축소           |
+| Gradle                         | 의존성·빌드 관리                                  |
 
 ## 시스템 구조
 
@@ -163,20 +163,20 @@ Habit 단건 조회는 소유자가 아니면 리소스를 찾을 수 없는 것
 
 ## API
 
-| Method | Endpoint | 설명 | 인증 |
-| --- | --- | --- | :---: |
-| GET | `/health` | 서버 상태 확인 | 불필요 |
-| POST | `/user/sign-up` | 회원가입 | 불필요 |
-| POST | `/user/login` | 로그인 및 JWT 발급 | 불필요 |
-| GET | `/user/me` | 인증된 회원 정보 조회 | 필요 |
-| GET | `/habit/get-one?habitId={habitId}` | 소유한 습관 단건 조회 | 필요 |
-| GET | `/habit/list` | 활성 습관 및 습관별 활성 수행 기록 수 조회 | 필요 |
-| POST | `/habit/add` | 습관 생성 | 필요 |
-| POST | `/habit/update` | 습관 제목 수정 | 필요 |
-| POST | `/habit/remove` | 습관 soft delete | 필요 |
-| GET | `/habit-day/{habitId}` | 습관의 활성 수행 기록 목록 조회 | 필요 |
-| POST | `/habit-day/save` | `habitDayId` 유무에 따라 수행 기록 생성 또는 수정 | 필요 |
-| POST | `/habit-day/remove` | 수행 기록 soft delete | 필요 |
+| Method | Endpoint                           | 설명                                              |  인증  |
+| ------ | ---------------------------------- | ------------------------------------------------- | :----: |
+| GET    | `/health`                          | 서버 상태 확인                                    | 불필요 |
+| POST   | `/user/sign-up`                    | 회원가입                                          | 불필요 |
+| POST   | `/user/login`                      | 로그인 및 JWT 발급                                | 불필요 |
+| GET    | `/user/me`                         | 인증된 회원 정보 조회                             |  필요  |
+| GET    | `/habit/get-one?habitId={habitId}` | 소유한 습관 단건 조회                             |  필요  |
+| GET    | `/habit/list`                      | 활성 습관 및 습관별 활성 수행 기록 수 조회        |  필요  |
+| POST   | `/habit/add`                       | 습관 생성                                         |  필요  |
+| POST   | `/habit/update`                    | 습관 제목 수정                                    |  필요  |
+| POST   | `/habit/remove`                    | 습관 soft delete                                  |  필요  |
+| GET    | `/habit-day/{habitId}`             | 습관의 활성 수행 기록 목록 조회                   |  필요  |
+| POST   | `/habit-day/save`                  | `habitDayId` 유무에 따라 수행 기록 생성 또는 수정 |  필요  |
+| POST   | `/habit-day/remove`                | 수행 기록 soft delete                             |  필요  |
 
 ## 프로젝트 구조
 
@@ -243,7 +243,7 @@ macOS/Linux:
 
 ## 관련 저장소
 
-- Frontend Repository: [링크 추가 예정]
+- Frontend Repository: https://github.com/lms3140/habit_tracker
 - Backend Repository: 현재 저장소
 
 ## 개선할 점
